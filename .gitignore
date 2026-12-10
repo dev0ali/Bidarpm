@@ -19,8 +19,8 @@ cache/
 mini-services/
 
 # Runtime application data — never commit or distribute.
-db/*.db
-db/custom.db
+#db/*.db
+#db/custom.db
 db/*.db-*
 db/backups/
 db/uploads/
