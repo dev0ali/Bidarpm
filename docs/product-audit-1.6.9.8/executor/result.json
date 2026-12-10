@@ -1,0 +1,47 @@
+{
+  "role": "executor",
+  "title": "مجری",
+  "email": "reza@bidar.local",
+  "loginOk": true,
+  "homePath": "/dashboard",
+  "screenshots": [
+    {
+      "path": "/dashboard",
+      "file": "executor-dashboard.png",
+      "finalUrl": "/dashboard"
+    },
+    {
+      "path": "/projects",
+      "file": "executor-projects.png",
+      "finalUrl": "/projects"
+    },
+    {
+      "path": "/tasks",
+      "file": "executor-tasks.png",
+      "finalUrl": "/tasks"
+    },
+    {
+      "path": "/requests",
+      "file": "executor-requests.png",
+      "finalUrl": "/requests"
+    },
+    {
+      "path": "/calendar",
+      "file": "executor-calendar.png",
+      "finalUrl": "/calendar"
+    },
+    {
+      "path": "/people",
+      "file": "executor-people.png",
+      "finalUrl": "/people"
+    },
+    {
+      "path": "/settings",
+      "file": "executor-settings.png",
+      "finalUrl": "/settings"
+    }
+  ],
+  "findings": [
+    "خانهٔ نقش درست است: /dashboard"
+  ]
+}

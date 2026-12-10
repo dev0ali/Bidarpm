@@ -1,0 +1,15 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const page = await (await browser.newContext({ viewport: { width: 1440, height: 1000 } })).newPage();
+await page.goto('http://127.0.0.1:3100/login', { waitUntil: 'networkidle' });
+await page.fill('#email', 'client@example.com');
+await page.fill('#password', process.env.QA_CLIENT_PASSWORD ?? "");
+await page.click('button[type="submit"]');
+await page.waitForTimeout(2000);
+await page.goto('http://127.0.0.1:3100/tasks', { waitUntil: 'networkidle' });
+await page.waitForTimeout(1500);
+const texts = await page.locator('span').evaluateAll(ss => ss.map(s=>(s.textContent||'').trim()).filter(t=>t.includes('انجام')||t.includes('بررسی')));
+console.log([...new Set(texts)].slice(0,30));
+const statuses = await page.locator('span').evaluateAll(ss => ss.map(s=>(s.textContent||'').trim()).filter(t=>['تمام‌شده','لغوشده','انجام نشده','در حال انجام','در حال بررسی ناظر'].includes(t)));
+console.log('status counts', statuses.reduce((a,t)=>(a[t]=(a[t]||0)+1,a),{}));
+await browser.close();

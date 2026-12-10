@@ -1,0 +1,79 @@
+#!/usr/bin/env bash
+# ZCode Sites start.sh for Bidar Project Manager (Next.js standalone + SQLite).
+# Runs in the foreground on 0.0.0.0:3000.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")"
+
+export NODE_ENV=production
+export PORT="${PORT:-3000}"
+# Different frameworks read different variables for the bind address; set all.
+export HOST=0.0.0.0 HOSTNAME=0.0.0.0
+# The instance has 1 GB; leave headroom for non-heap memory.
+export NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=768}"
+# Writable but temporary storage (lost when the instance is recycled).
+export DATA_DIR="${DATA_DIR:-$PWD/data}"
+mkdir -p "$DATA_DIR"
+
+# SQLite database: the package ships db/custom.db (v1.6.9.3 seed); refresh the
+# writable copy when the packaged version is newer (PKG_DB_VERSION), then run
+# the idempotent v1.6…v1.6.9 migrations so an older instance database is
+# upgraded in place.
+export DATABASE_URL="file:$DATA_DIR/db/custom.db"
+PKG_DB_VERSION="1.6.8-seed2"
+if [ -f db/custom.db ] && { [ ! -f "$DATA_DIR/db-version.txt" ] || [ "$(cat "$DATA_DIR/db-version.txt" 2>/dev/null)" != "$PKG_DB_VERSION" ]; }; then
+  mkdir -p "$DATA_DIR/db"
+  cp db/custom.db "$DATA_DIR/db/custom.db"
+  echo "$PKG_DB_VERSION" > "$DATA_DIR/db-version.txt"
+fi
+if [ -f db/migration-v16.sql ]; then
+  node scripts/apply-migration.mjs db/migration-v16.sql || true
+fi
+if [ -f db/migration-v162.sql ]; then
+  node scripts/apply-migration.mjs db/migration-v162.sql || true
+fi
+if [ -f db/migration-v163.sql ]; then
+  node scripts/apply-migration.mjs db/migration-v163.sql || true
+fi
+if [ -f db/migration-v164.sql ]; then
+  node scripts/apply-migration.mjs db/migration-v164.sql || true
+fi
+if [ -f db/migration-v166.sql ]; then
+  node scripts/apply-migration.mjs db/migration-v166.sql || true
+fi
+if [ -f db/migration-v168.sql ]; then
+  node scripts/apply-migration.mjs db/migration-v168.sql || true
+fi
+if [ -f db/migration-v169.sql ]; then
+  node scripts/apply-migration.mjs db/migration-v169.sql || true
+fi
+if [ -f db/migration-v1693-credfix.sql ]; then
+  node scripts/apply-migration.mjs db/migration-v1693-credfix.sql || true
+fi
+
+# Secrets: NextAuth secret is stable per data directory so sessions survive a
+# restart of the same instance. A real deployment can also inject NEXTAUTH_SECRET.
+mkdir -p "$DATA_DIR"
+if [ -z "${NEXTAUTH_SECRET:-}" ]; then
+  if [ ! -s "$DATA_DIR/nextauth.secret" ]; then
+    node -e 'console.log(require("crypto").randomBytes(32).toString("hex"))' > "$DATA_DIR/nextauth.secret"
+    chmod 600 "$DATA_DIR/nextauth.secret"
+  fi
+  export NEXTAUTH_SECRET="$(cat "$DATA_DIR/nextauth.secret")"
+fi
+# ENC_KEY must be STABLE (v1.6.5 C-06): the app refuses to start without it in
+# production. First creation keeps backward compatibility with 1.6.4 data whose
+# ciphertext was derived from NEXTAUTH_SECRET; afterwards the same value is
+# reused on every restart so encrypted integration secrets stay decryptable.
+if [ -z "${ENC_KEY:-}" ]; then
+  if [ ! -s "$DATA_DIR/enc.key" ]; then
+    printf '%s' "$NEXTAUTH_SECRET" > "$DATA_DIR/enc.key"
+    chmod 600 "$DATA_DIR/enc.key" 2>/dev/null || true
+  fi
+  export ENC_KEY="$(cat "$DATA_DIR/enc.key")"
+fi
+
+# Public URL for NextAuth callbacks and cookies (overridable via env).
+export NEXTAUTH_URL="${NEXTAUTH_URL:-https://bidar-project-ja7q.zai-ai.site}"
+# Support contact is configured by the site admin in Settings; no demo address is shipped.
+
+exec node server.js

@@ -1,0 +1,7 @@
+{
+  "name": "beidar-report-gen",
+  "private": true,
+  "dependencies": {
+    "docx": "^9.16.2"
+  }
+}

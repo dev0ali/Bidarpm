@@ -1,0 +1,42 @@
+{
+  "role": "stakeholder",
+  "title": "کارفرما / ذی‌نفع",
+  "email": "arash@bidar.local",
+  "loginOk": true,
+  "homePath": "/client",
+  "screenshots": [
+    {
+      "path": "/client",
+      "file": "stakeholder-client.png",
+      "finalUrl": "/client"
+    },
+    {
+      "path": "/dashboard",
+      "file": "stakeholder-trydashboard.png",
+      "finalUrl": "/client"
+    },
+    {
+      "path": "/projects",
+      "file": "stakeholder-tryprojects.png",
+      "finalUrl": "/projects"
+    },
+    {
+      "path": "/client/projects/cmxfy3dqd001inhegtxpk14ep",
+      "file": "stakeholder-client-project.png",
+      "finalUrl": "/client/projects/cmxfy3dqd001inhegtxpk14ep"
+    },
+    {
+      "path": "/projects/cmxfy3dqd001inhegtxpk14ep",
+      "file": "stakeholder-try-internal-project.png",
+      "finalUrl": "/client/projects/cmxfy3dqd001inhegtxpk14ep"
+    }
+  ],
+  "findings": [
+    "خانهٔ نقش درست است: /client",
+    "دسترسی /dashboard درست محدود شد → /client",
+    "دسترسی /projects → /projects",
+    "نمای کارفرما پروژه رندر شد: /client/projects/cmxfy3dqd001inhegtxpk14ep",
+    "مسیر داخلی /projects/[id] درست به نمای کارفرما هدایت شد → /client/projects/cmxfy3dqd001inhegtxpk14ep",
+    "پنل کارفرما هیچ واژهٔ داخلی ممنوع در متن قابل‌مشاهده نشان نداد."
+  ]
+}

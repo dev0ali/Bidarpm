@@ -1,0 +1,17 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const page = await (await browser.newContext()).newPage();
+await page.goto('http://127.0.0.1:3100/login', { waitUntil: 'networkidle' });
+await page.fill('#email', 'neda@bidar.local');
+await page.fill('#password', process.env.QA_DEMO_PASSWORD ?? "");
+await page.click('button[type="submit"]');
+await page.waitForTimeout(2500);
+await page.goto('http://127.0.0.1:3100/projects/cmx7fpjqy0003oxlsuoxrgnpf?tab=tasks', { waitUntil: 'networkidle' });
+await page.waitForTimeout(1500);
+const html = await page.content();
+const idx = html.indexOf('بهینه‌سازی کوئری');
+console.log('found at', idx);
+if (idx > 0) console.log(html.slice(idx-600, idx+200).replace(/\s+/g,' '));
+const count = (await page.textContent('body')).match(/وظیفه/g);
+await page.screenshot({ path: '/tmp/neda-tasks.png', fullPage: true });
+await browser.close();

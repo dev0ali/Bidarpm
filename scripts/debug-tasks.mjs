@@ -1,0 +1,17 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const page = await (await browser.newContext({ viewport: { width: 1440, height: 1000 } })).newPage();
+page.on('console', m => { if (m.type()==='error') console.log('CONSOLE', m.text().slice(0,300)); });
+page.on('pageerror', e => console.log('PAGEERROR', String(e).slice(0,500)));
+await page.goto('http://127.0.0.1:3100/login', { waitUntil: 'networkidle' });
+await page.fill('#email', 'client@example.com');
+await page.fill('#password', process.env.QA_CLIENT_PASSWORD ?? "");
+await page.click('button[type="submit"]');
+await page.waitForTimeout(2000);
+await page.goto('http://127.0.0.1:3100/tasks', { waitUntil: 'networkidle' });
+await page.waitForTimeout(2000);
+console.log('URL', page.url());
+const text = await page.textContent('body');
+console.log(text.slice(0, 2000));
+await page.screenshot({ path: '/tmp/tasks-debug.png', fullPage: true });
+await browser.close();

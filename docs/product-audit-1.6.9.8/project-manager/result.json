@@ -1,0 +1,47 @@
+{
+  "role": "project-manager",
+  "title": "مدیر پروژه",
+  "email": "client@example.com",
+  "loginOk": true,
+  "homePath": "/dashboard",
+  "screenshots": [
+    {
+      "path": "/dashboard",
+      "file": "project-manager-dashboard.png",
+      "finalUrl": "/dashboard"
+    },
+    {
+      "path": "/projects",
+      "file": "project-manager-projects.png",
+      "finalUrl": "/projects"
+    },
+    {
+      "path": "/tasks",
+      "file": "project-manager-tasks.png",
+      "finalUrl": "/tasks"
+    },
+    {
+      "path": "/requests",
+      "file": "project-manager-requests.png",
+      "finalUrl": "/requests"
+    },
+    {
+      "path": "/calendar",
+      "file": "project-manager-calendar.png",
+      "finalUrl": "/calendar"
+    },
+    {
+      "path": "/people",
+      "file": "project-manager-people.png",
+      "finalUrl": "/people"
+    },
+    {
+      "path": "/settings",
+      "file": "project-manager-settings.png",
+      "finalUrl": "/settings"
+    }
+  ],
+  "findings": [
+    "خانهٔ نقش درست است: /dashboard"
+  ]
+}

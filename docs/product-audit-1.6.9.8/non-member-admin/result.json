@@ -1,0 +1,37 @@
+{
+  "role": "non-member-admin",
+  "title": "مدیر سامانهٔ غیرعضو",
+  "email": "negar@bidar.local",
+  "loginOk": true,
+  "homePath": "/dashboard",
+  "screenshots": [
+    {
+      "path": "/admin",
+      "file": "non-member-admin-admin.png",
+      "finalUrl": "/admin"
+    },
+    {
+      "path": "/admin/users",
+      "file": "non-member-admin-admin-users.png",
+      "finalUrl": "/admin/users"
+    },
+    {
+      "path": "/admin/projects",
+      "file": "non-member-admin-admin-projects.png",
+      "finalUrl": "/admin/projects"
+    },
+    {
+      "path": "/projects",
+      "file": "non-member-admin-projects.png",
+      "finalUrl": "/projects"
+    },
+    {
+      "path": "/dashboard",
+      "file": "non-member-admin-dashboard.png",
+      "finalUrl": "/dashboard"
+    }
+  ],
+  "findings": [
+    "خانهٔ نقش درست است: /dashboard"
+  ]
+}

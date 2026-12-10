@@ -1,0 +1,47 @@
+{
+  "role": "observer",
+  "title": "ناظر",
+  "email": "neda@bidar.local",
+  "loginOk": true,
+  "homePath": "/dashboard",
+  "screenshots": [
+    {
+      "path": "/dashboard",
+      "file": "observer-dashboard.png",
+      "finalUrl": "/dashboard"
+    },
+    {
+      "path": "/projects",
+      "file": "observer-projects.png",
+      "finalUrl": "/projects"
+    },
+    {
+      "path": "/tasks",
+      "file": "observer-tasks.png",
+      "finalUrl": "/tasks"
+    },
+    {
+      "path": "/requests",
+      "file": "observer-requests.png",
+      "finalUrl": "/requests"
+    },
+    {
+      "path": "/calendar",
+      "file": "observer-calendar.png",
+      "finalUrl": "/calendar"
+    },
+    {
+      "path": "/people",
+      "file": "observer-people.png",
+      "finalUrl": "/people"
+    },
+    {
+      "path": "/settings",
+      "file": "observer-settings.png",
+      "finalUrl": "/settings"
+    }
+  ],
+  "findings": [
+    "خانهٔ نقش درست است: /dashboard"
+  ]
+}

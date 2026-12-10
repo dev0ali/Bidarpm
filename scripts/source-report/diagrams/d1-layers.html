@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<style>
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-arabic-400-normal.woff2') format('woff2'); font-weight:400; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-arabic-500-normal.woff2') format('woff2'); font-weight:500; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-arabic-700-normal.woff2') format('woff2'); font-weight:700; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-latin-400-normal.woff2') format('woff2'); font-weight:400; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-latin-500-normal.woff2') format('woff2'); font-weight:500; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-latin-700-normal.woff2') format('woff2'); font-weight:700; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Vazirmatn','DejaVu Sans',sans-serif; background:#fff; }
+  .mono { font-family:'DejaVu Sans Mono',monospace; direction:ltr; }
+  #poster { width:1500px; background:#FDFCFF; padding:46px 52px 40px; }
+  .title { text-align:right; font-size:34px; font-weight:700; color:#2E053D; }
+  .subtitle { text-align:right; font-size:17px; color:#5B6472; margin-top:8px; margin-bottom:34px; }
+  .stage { position:relative; }
+  .rail { position:absolute; top:0; bottom:0; width:56px; display:flex; flex-direction:column; align-items:center; }
+  .rail.right { right:-6px; }
+  .rail.left { left:-6px; }
+  .rail .line { width:2px; flex:1; background:#D8D2E4; }
+  .rail .lab { writing-mode:vertical-rl; font-size:15px; font-weight:700; padding:10px 2px; border-radius:20px; letter-spacing:1px; }
+  .rail.down .lab { color:#6D28D9; background:#F5F3FF; }
+  .rail.up .lab { color:#92600B; background:#FFF7ED; }
+  .rail .head { width:0; height:0; border:9px solid transparent; }
+  .rail.down .head { border-top-color:#6D28D9; }
+  .rail.up .head { border-bottom-color:#92600B; }
+  .layers { display:flex; flex-direction:column; gap:0; margin:0 66px 0 66px; }
+  .layer { display:flex; align-items:stretch; border:2px solid; border-radius:16px; overflow:hidden; }
+  .num { width:64px; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:700; }
+  .body { flex:1; padding:16px 22px 14px; }
+  .row1 { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+  .lname { font-size:22px; font-weight:700; }
+  .lpath { font-family:'DejaVu Sans Mono',monospace; direction:ltr; font-size:15px; padding:3px 10px; border-radius:8px; border:1.5px solid; background:#fff; }
+  .ldesc { font-size:16.5px; margin-top:7px; line-height:1.75; }
+  .chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+  .chip { font-size:14px; padding:3px 11px; border-radius:99px; background:#fff; border:1.5px solid #C9BCE8; color:#4C1D95; }
+  .chip.mono { direction:ltr; }
+  .arrow { height:40px; display:flex; align-items:center; justify-content:center; position:relative; }
+  .arrow .stem { position:absolute; top:0; bottom:0; right:50%; width:2.5px; background:#A78BFA; }
+  .arrow .tip { position:absolute; bottom:2px; right:50%; transform:translateX(50%); width:0; height:0; border:8px solid transparent; border-top:11px solid #7C3AED; }
+  .arrow .note { position:absolute; right:calc(50% + 22px); top:50%; transform:translateY(-50%); font-size:13.5px; color:#7C6A93; white-space:nowrap; }
+  .L1 { border-color:#94A3B8; background:#F8FAFC; } .L1 .num { color:#475569; background:#E2E8F0; } .L1 .lname { color:#1E293B; }
+  .L2 { border-color:#D97706; background:#FFF7ED; } .L2 .num { color:#92600B; background:#FDE8C8; } .L2 .lname { color:#78350F; } .L2 .lpath { border-color:#E5B567; }
+  .L3 { border-color:#8B5CF6; background:#F5F3FF; } .L3 .num { color:#6D28D9; background:#EDE9FE; } .L3 .lname { color:#4C1D95; }
+  .L4 { border-color:#8B5CF6; background:#F5F3FF; } .L4 .num { color:#6D28D9; background:#EDE9FE; } .L4 .lname { color:#4C1D95; }
+  .L5 { border-color:#7C3AED; background:#EDE9FE; } .L5 .num { color:#5B21B6; background:#DDD2F8; } .L5 .lname { color:#3B1D72; }
+  .L6 { border-color:#7C3AED; background:#EDE9FE; } .L6 .num { color:#5B21B6; background:#DDD2F8; } .L6 .lname { color:#3B1D72; }
+  .L7 { border-color:#0E7490; background:#EFF6FF; } .L7 .num { color:#0E7490; background:#CFF1F9; } .L7 .lname { color:#155E75; }
+  .L8 { border-color:#334155; background:#1E293B; } .L8 .num { color:#1E293B; background:#C7CDD8; } .L8 .lname { color:#fff; } .L8 .ldesc { color:#E2E8F0; } .L8 .lpath { background:#0F172A; color:#C4B5FD; border-color:#475569; }
+  .L8 .chip { background:#0F172A; color:#E2E8F0; border-color:#475569; }
+  .foot { margin-top:26px; display:flex; gap:14px; }
+  .legend { flex:1; border:1.5px dashed #C9BCE8; border-radius:14px; padding:13px 18px; font-size:15px; color:#4C5566; line-height:1.9; background:#FBFAFE; }
+  .legend b { color:#4C1D95; }
+</style>
+</head>
+<body>
+<div id="poster">
+  <div class="title">معماری لایه‌ای سامانهٔ بیدار — از کلیک کاربر تا پایگاه داده</div>
+  <div class="subtitle">هر درخواست (باز کردن صفحه، ثبت وظیفه، ارسال پیام) از لایهٔ بالا به پایین عبور می‌کند و پاسخ برمی‌گردد</div>
+  <div class="stage">
+    <div class="rail right down"><div class="line"></div><div class="lab">مسیر درخواست به پایین</div><div class="line"></div><div class="head"></div></div>
+    <div class="rail left up"><div class="head"></div><div class="line"></div><div class="lab">پاسخ و صفحهٔ آماده به بالا</div><div class="line"></div></div>
+    <div class="layers">
+
+      <div class="layer L1">
+        <div class="num">۱</div>
+        <div class="body">
+          <div class="row1"><span class="lname">مرورگر کاربر (کلاینت)</span></div>
+          <div class="ldesc">همه‌چیزِ که کاربر می‌بیند و لمس می‌کند: دکمه‌ها، فرم‌ها، برد وظایف. تعاملات سریع (باز و بسته‌شدن دیالوگ، تیک چک‌لیست) همین‌جا اجرا می‌شود.</div>
+          <div class="chips"><span class="chip">React 19</span><span class="chip">HTML + CSS</span><span class="chip">جاوااسکریپت مرورگر</span><span class="chip">فونت وزیرمتن و چیدمان راست‌به‌چپ</span></div>
+        </div>
+      </div>
+      <div class="arrow"><div class="stem"></div><div class="tip"></div><div class="note">کاربر صفحه می‌خواهد</div></div>
+
+      <div class="layer L2">
+        <div class="num">۲</div>
+        <div class="body">
+          <div class="row1"><span class="lname">دروازهٔ بررسی نشست</span><span class="lpath">src/proxy.ts</span></div>
+          <div class="ldesc">قبل از رسیدن به صفحه‌ها، کوکی ورود (JWT) بررسی می‌شود؛ اگر نشست معتبر نباشد کاربر به صفحهٔ ورود هدایت می‌شود. اگر رمز موقت باشد، فقط صفحهٔ تغییر رمز باز می‌شود.</div>
+          <div class="chips"><span class="chip">NextAuth JWT</span><span class="chip">کوکی امن در HTTPS</span><span class="chip mono">17 مسیر زیر پوشش</span></div>
+        </div>
+      </div>
+      <div class="arrow"><div class="stem"></div><div class="tip"></div><div class="note">نشست معتبر است؛ ادامه بده</div></div>
+
+      <div class="layer L3">
+        <div class="num">۳</div>
+        <div class="body">
+          <div class="row1"><span class="lname">مسیرها و صفحات</span><span class="lpath">src/app</span></div>
+          <div class="ldesc">هر پوشه اینجا یعنی یک آدرس سایت. صفحه‌ها روی سرور آماده (رندر) می‌شوند و HTML کامل به مرورگر می‌رسد — یعنی سرعت بالاتر و سئوی بهتر.</div>
+          <div class="chips"><span class="chip mono">33 page.tsx</span><span class="chip mono">4 layout.tsx</span><span class="chip mono">(auth) ورود و ثبت‌نام</span><span class="chip mono">(app) داشبورد و پروژه‌ها</span><span class="chip mono">(client) پنل کارفرما</span></div>
+        </div>
+      </div>
+      <div class="arrow"><div class="stem"></div><div class="tip"></div><div class="note">صفحه قطعات رابط را صدا می‌زند</div></div>
+
+      <div class="layer L4">
+        <div class="num">۴</div>
+        <div class="body">
+          <div class="row1"><span class="lname">کامپوننت‌های رابط کاربری</span><span class="lpath">src/components</span></div>
+          <div class="ldesc">قطعات تکرارشوندهٔ صفحه: دکمه، دیالوگ، فرم وظیفهٔ جدید، برد کانبان، جدول اعضا. هر کامپوننت یک پرونده است و در چند صفحه بازاستفاده می‌شود.</div>
+          <div class="chips"><span class="chip mono">ui/ — 48 قطعهٔ پایه</span><span class="chip mono">app/ — 117 کامپوننت ویژه</span><span class="chip">برد کانبان، ویرایشگر سند، پیام‌رسان…</span></div>
+        </div>
+      </div>
+      <div class="arrow"><div class="stem"></div><div class="tip"></div><div class="note">دکمهٔ «ثبت» یک تابع سرور را صدا می‌زند</div></div>
+
+      <div class="layer L5">
+        <div class="num">۵</div>
+        <div class="body">
+          <div class="row1"><span class="lname">اقدامات سرور (Server Actions)</span><span class="lpath">src/lib/actions</span></div>
+          <div class="ldesc">هر تغییر در داده (ساخت وظیفه، ویرایش سند، ارسال پیام) از این لایه می‌گذرد؛ صفحه‌ها فقط نمایش می‌دهند و نوشتن فقط اینجا انجام می‌شود — کنترل دسترسی هم همین‌جا اجرا می‌شود.</div>
+          <div class="chips"><span class="chip mono">34 پرونده · حدود 150 اکشن</span><span class="chip mono">tasks.ts · documents.ts · projects.ts …</span></div>
+        </div>
+      </div>
+      <div class="arrow"><div class="stem"></div><div class="tip"></div><div class="note">اکشن از ابزارهای مشترک استفاده می‌کند</div></div>
+
+      <div class="layer L6">
+        <div class="num">۶</div>
+        <div class="body">
+          <div class="row1"><span class="lname">منطق و قواعد برنامه</span><span class="lpath">src/lib</span></div>
+          <div class="ldesc">مغز برنامه: نقش‌ها و مجوزها، محدودهٔ تیمی، تاریخ شمسی، امنیت فایل، رمزنگاری، اعلان‌ها، اتوماسیون و دستیار هوش مصنوعی. اکشن‌ها و صفحه‌ها همه از همین ابزارها استفاده می‌کنند.</div>
+          <div class="chips"><span class="chip mono">31 پرونده</span><span class="chip mono">auth.ts · access.ts · team-scope.ts</span><span class="chip mono">format.ts · jalali.ts · notify.ts</span></div>
+        </div>
+      </div>
+      <div class="arrow"><div class="stem"></div><div class="tip"></div><div class="note">درخواست به زبان پایگاه داده ترجمه می‌شود</div></div>
+
+      <div class="layer L7">
+        <div class="num">۷</div>
+        <div class="body">
+          <div class="row1"><span class="lname">لایهٔ دسترسی به داده — Prisma ORM</span><span class="lpath">prisma/schema.prisma</span></div>
+          <div class="ldesc">مترجم بین تایپ‌اسکریپت و SQL: به‌جای نوشتن پرس‌وجوی خام می‌نویسیم <span class="mono">db.task.create(...)</span> و پرانیزما آن را به دستور امن SQL تبدیل می‌کند. ساختار ۴۱ جدول همین‌جا تعریف شده است.</div>
+          <div class="chips"><span class="chip mono">Prisma 6.19.3</span><span class="chip mono">41 model · 627 field</span><span class="chip mono">15 migration</span></div>
+        </div>
+      </div>
+      <div class="arrow"><div class="stem"></div><div class="tip"></div><div class="note">دستور SQL اجرا می‌شود</div></div>
+
+      <div class="layer L8">
+        <div class="num">۸</div>
+        <div class="body">
+          <div class="row1"><span class="lname">پایگاه دادهٔ SQLite</span><span class="lpath">db/custom.db</span></div>
+          <div class="ldesc">کل دادهٔ سامانه در یک فایل روی دیسک: کاربران، پروژه‌ها، وظایف، پیام‌ها و همه‌چیز. بدون نیاز به نصب سرور پایگاه دادهٔ جداگانه — همین یک فایل کپی و پشتیبان می‌شود.</div>
+          <div class="chips"><span class="chip">یک فایل · نصب جداگانه ندارد</span><span class="chip">قابل انتقال بین سرورها</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="foot">
+    <div class="legend"><b>مسیرهای جانبی:</b> چند مسیر بدون صفحهٔ رابط مستقیم به سرور می‌رسند — <span class="mono">api/auth</span> (نشست ورود)، <span class="mono">api/files/[id]</span> (دانلود امن پیوست)، <span class="mono">api/webhook/github</span> (دریافت خودکار کامیت‌ها) و <span class="mono">api/admin/backup</span> (دانلود پشتیبان توسط مدیر سامانه).</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,426 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-dark: var(--brand-primary-dark);
+  --color-brand-hover: var(--brand-primary-hover);
+  --color-brand-soft: var(--brand-primary-soft);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-gold-soft: var(--brand-gold-soft);
+
+  /* BDR-169-34: توکن‌های رنگ معنایی وضعیت وظیفه — متن همیشه کنتراست ≥ ۴.۵:۱ روی پس‌زمینهٔ نشان */
+  --color-status-backlog-fg: var(--status-backlog-fg);
+  --color-status-backlog-bg: var(--status-backlog-bg);
+  --color-status-backlog-border: var(--status-backlog-border);
+  --color-status-notstarted-fg: var(--status-notstarted-fg);
+  --color-status-notstarted-bg: var(--status-notstarted-bg);
+  --color-status-notstarted-border: var(--status-notstarted-border);
+  --color-status-inprogress-fg: var(--status-inprogress-fg);
+  --color-status-inprogress-bg: var(--status-inprogress-bg);
+  --color-status-inprogress-border: var(--status-inprogress-border);
+  --color-status-inreview-fg: var(--status-inreview-fg);
+  --color-status-inreview-bg: var(--status-inreview-bg);
+  --color-status-inreview-border: var(--status-inreview-border);
+  --color-status-awaiting-fg: var(--status-awaiting-fg);
+  --color-status-awaiting-bg: var(--status-awaiting-bg);
+  --color-status-awaiting-border: var(--status-awaiting-border);
+  --color-status-waitingdata-fg: var(--status-waitingdata-fg);
+  --color-status-waitingdata-bg: var(--status-waitingdata-bg);
+  --color-status-waitingdata-border: var(--status-waitingdata-border);
+  --color-status-changes-fg: var(--status-changes-fg);
+  --color-status-changes-bg: var(--status-changes-bg);
+  --color-status-changes-border: var(--status-changes-border);
+  --color-status-completed-fg: var(--status-completed-fg);
+  --color-status-completed-bg: var(--status-completed-bg);
+  --color-status-completed-border: var(--status-completed-border);
+  --color-status-cancelled-fg: var(--status-cancelled-fg);
+  --color-status-cancelled-bg: var(--status-cancelled-bg);
+  --color-status-cancelled-border: var(--status-cancelled-border);
+
+  /* BDR-169-34: توکن‌های وضعیت پروژه */
+  --color-pstatus-active-fg: var(--pstatus-active-fg);
+  --color-pstatus-active-bg: var(--pstatus-active-bg);
+  --color-pstatus-active-border: var(--pstatus-active-border);
+  --color-pstatus-operating-fg: var(--pstatus-operating-fg);
+  --color-pstatus-operating-bg: var(--pstatus-operating-bg);
+  --color-pstatus-operating-border: var(--pstatus-operating-border);
+  --color-pstatus-paused-fg: var(--pstatus-paused-fg);
+  --color-pstatus-paused-bg: var(--pstatus-paused-bg);
+  --color-pstatus-paused-border: var(--pstatus-paused-border);
+  --color-pstatus-completed-fg: var(--pstatus-completed-fg);
+  --color-pstatus-completed-bg: var(--pstatus-completed-bg);
+  --color-pstatus-completed-border: var(--pstatus-completed-border);
+  --color-pstatus-archived-fg: var(--pstatus-archived-fg);
+  --color-pstatus-archived-bg: var(--pstatus-archived-bg);
+  --color-pstatus-archived-border: var(--pstatus-archived-border);
+  --color-pstatus-planning-fg: var(--pstatus-planning-fg);
+  --color-pstatus-planning-bg: var(--pstatus-planning-bg);
+  --color-pstatus-planning-border: var(--pstatus-planning-border);
+
+  /* BDR-169-34 §5: رنگ‌های بازخورد — قرمز فقط برای خطا و عمل مخرب */
+  --color-feedback-success: var(--feedback-success);
+  --color-feedback-warning: var(--feedback-warning);
+  --color-feedback-error: var(--feedback-error);
+  --color-feedback-info: var(--feedback-info);
+
+  /* BDR-169-35 §9: شعاع گوشه‌ها — ۶ دکمه/ورودی، ۱۰ کارت، ۱۴ دیالوگ/Sheet */
+  --radius-sm: 6px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --radius-xl: 14px;
+  --radius-2xl: 10px;
+
+  /* BDR-169-35 §1: مقیاس تایپوگرافی Vazirmatn */
+  --text-display: 1.875rem;
+  --text-display--line-height: 1.4;
+  --text-display--font-weight: 700;
+  --text-h1: 1.5rem;
+  --text-h1--line-height: 1.5;
+  --text-h1--font-weight: 700;
+  --text-h2: 1.25rem;
+  --text-h2--line-height: 1.6;
+  --text-h2--font-weight: 600;
+  --text-h3: 1.125rem;
+  --text-h3--line-height: 1.6;
+  --text-h3--font-weight: 600;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.8;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.7;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.6;
+
+  --font-sans: "Vazirmatn", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --radius: 10px;
+
+  /* پالت رسمی بیدار همگام با زبان بصری کنترل‌سنتر (بنفش سلطنتی، بادمجانی تیره، یاسی روشن و طلایی) */
+  --brand-primary: #580b6e;
+  --brand-primary-dark: #310b3e;
+  --brand-primary-hover: #47075a;
+  --brand-primary-soft: #f4ebf8;
+  --brand-gold: #f5c418;
+  --brand-gold-soft: #fef9e7;
+
+  --background: #f8f5fa;
+  --foreground: #1e1626;
+  --card: #ffffff;
+  --card-foreground: #1e1626;
+  --popover: #ffffff;
+  --popover-foreground: #1e1626;
+  --primary: var(--brand-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--brand-primary-soft);
+  --secondary-foreground: var(--brand-primary-dark);
+  --muted: #f2edf6;
+  --muted-foreground: #685e73;
+  --accent: var(--brand-primary-soft);
+  --accent-foreground: var(--brand-primary-dark);
+  --destructive: #c43138;
+  --destructive-foreground: #ffffff;
+  --border: #ebe4f0;
+  --input: #dfd5e8;
+  --ring: var(--brand-primary);
+
+  /* BDR-169-34 §3: وضعیت وظیفه — رنگ متن، پس‌زمینهٔ نشان، حاشیه */
+  --status-backlog-fg: #475569;
+  --status-backlog-bg: #f1f5f9;
+  --status-backlog-border: #cbd5e1;
+  --status-notstarted-fg: #334155;
+  --status-notstarted-bg: #f8fafc;
+  --status-notstarted-border: #e2e8f0;
+  --status-inprogress-fg: #1d4ed8;
+  --status-inprogress-bg: #eff6ff;
+  --status-inprogress-border: #bfdbfe;
+  --status-inreview-fg: #6d28d9;
+  --status-inreview-bg: #f5f3ff;
+  --status-inreview-border: #ddd6fe;
+  --status-awaiting-fg: #6d28d9;
+  --status-awaiting-bg: #f5f3ff;
+  --status-awaiting-border: #ddd6fe;
+  --status-waitingdata-fg: #b45309;
+  --status-waitingdata-bg: #fffbeb;
+  --status-waitingdata-border: #fde68a;
+  --status-changes-fg: #c2410c;
+  --status-changes-bg: #fff7ed;
+  --status-changes-border: #fed7aa;
+  --status-completed-fg: #15803d;
+  --status-completed-bg: #f0fdf4;
+  --status-completed-border: #bbf7d0;
+  --status-cancelled-fg: #5c6672;
+  --status-cancelled-bg: #f3f4f6;
+  --status-cancelled-border: #e5e7eb;
+
+  /* BDR-169-34 §4: وضعیت پروژه */
+  --pstatus-active-fg: #1d4ed8;
+  --pstatus-active-bg: #eff6ff;
+  --pstatus-active-border: #bfdbfe;
+  --pstatus-operating-fg: #0f766e;
+  --pstatus-operating-bg: #f0fdfa;
+  --pstatus-operating-border: #99f6e4;
+  --pstatus-paused-fg: #b45309;
+  --pstatus-paused-bg: #fffbeb;
+  --pstatus-paused-border: #fde68a;
+  --pstatus-completed-fg: #15803d;
+  --pstatus-completed-bg: #f0fdf4;
+  --pstatus-completed-border: #bbf7d0;
+  --pstatus-archived-fg: #5c6672;
+  --pstatus-archived-bg: #f3f4f6;
+  --pstatus-archived-border: #e5e7eb;
+  --pstatus-planning-fg: #475569;
+  --pstatus-planning-bg: #f1f5f9;
+  --pstatus-planning-border: #cbd5e1;
+
+  /* BDR-169-34 §5: رنگ‌های بازخورد */
+  --feedback-success: #15803d;
+  --feedback-warning: #b45309;
+  --feedback-error: #b91c1c;
+  --feedback-info: #1d4ed8;
+
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #b91c1c;
+  --info: #1d4ed8;
+
+  /* سایدبار بنفش تیره (طرح UX-Pilot 12-10-26): محتوای سفید روی سطح تیره، طلایی فقط برای اقدام اصلی */
+  --sidebar-bg: #3a0d4c;
+  --sidebar-bg-top: #4c0f62;
+  --sidebar-bg-bottom: #2e0a3d;
+  --sidebar-border: rgba(255, 255, 255, 0.12);
+  --sidebar-hover: rgba(255, 255, 255, 0.08);
+  --sidebar-fg: #ffffff;
+  --sidebar-fg-muted: rgba(255, 255, 255, 0.68);
+  --sidebar-fg-faint: rgba(255, 255, 255, 0.46);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    /* BDR-169-35: متن اصلی ۱۵px با ارتفاع خط ۱٫۸ */
+    font-size: 0.9375rem;
+    line-height: 1.8;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  /* BDR-169-35 §4: ارقام هم‌عرض در جدول‌ها و شمارنده‌ها */
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* BDR-169-19 §2: حلقهٔ فوکوس ۲ پیکسلی با کنتراست ≥ ۳:۱ — فقط با صفحه‌کلید */
+  :where(a, button, [role="button"], input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* روی سطح تیرهٔ سایدبار، حلقهٔ طلایی برای حفظ کنتراست */
+  .bg-brand-dark :where(a, button, [role="button"], input, select, textarea, [tabindex]):focus-visible {
+    outline-color: var(--brand-gold);
+  }
+
+  /* BDR-169-19 §11: حرکت کاهش‌یافته */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* BDR-169-20 §7: جلوگیری از زوم خودکار iOS — فونت ورودی حداقل ۱۶px در موبایل */
+  @media (max-width: 767px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* BDR-169-51: عرض محتوا — تا نزدیک لبهٔ ناحیهٔ کاری کشیده می‌شود */
+.content-container {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 768px) {
+  .content-container {
+    padding-inline: 1.5rem;
+  }
+}
+@media (min-width: 1536px) {
+  .content-container {
+    padding-inline: 2rem;
+  }
+}
+
+/* BDR-169-51: باکس سربرگ یکدست — نوار رنگی بالای کارت بر اساس گروه صفحه */
+.page-header-box {
+  box-shadow: 0 1px 2px rgba(48, 20, 56, 0.04);
+}
+.page-header-accent {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  background: var(--page-accent, var(--brand-primary));
+}
+[data-page-group="dashboard"] {
+  --page-accent: var(--brand-primary);
+}
+[data-page-group="work"] {
+  --page-accent: #1d4ed8;
+}
+[data-page-group="project"] {
+  --page-accent: #0f766e;
+}
+[data-page-group="admin"] {
+  --page-accent: #b45309;
+}
+[data-page-group="client"] {
+  --page-accent: #7c3aed;
+}
+
+/* سایدبار بنفش تیره با حالت جمع‌شونده (BDR-169-50/59 + طرح 12-10-26) */
+.app-sidebar {
+  width: 256px;
+  background: linear-gradient(180deg, var(--sidebar-bg-top) 0%, var(--sidebar-bg) 45%, var(--sidebar-bg-bottom) 100%);
+  border-inline-start: 1px solid var(--sidebar-border);
+  transition: width 180ms ease;
+}
+[data-sidebar="collapsed"] .app-sidebar {
+  width: 72px;
+}
+[data-sidebar="collapsed"] .sidebar-collapsible {
+  display: none;
+}
+[data-sidebar="collapsed"] .sidebar-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+[data-sidebar="collapsed"] .sidebar-nav-item {
+  justify-content: center;
+  padding-inline: 0;
+}
+[data-sidebar="collapsed"] .sidebar-user-block {
+  justify-content: center;
+  padding-inline: 0;
+}
+/* روی سطح تیرهٔ سایدبار حلقهٔ فوکوس طلایی می‌شود تا کنتراست حفظ شود */
+.app-sidebar :where(a, button, [role="button"], input, select, textarea, [tabindex]):focus-visible {
+  outline-color: var(--brand-gold);
+}
+@media (max-width: 1023px) {
+  .app-sidebar {
+    width: 100%;
+  }
+}
+
+/* BDR-169-35 §7: «نمایش فشرده» — کاهش ~۲۵٪ ارتفاع ردیف‌ها؛ فقط در دسکتاپ فعال می‌شود */
+@media (min-width: 768px) {
+  html.compact table td,
+  html.compact table th {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+  html.compact .task-kanban-card {
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+    row-gap: 0.25rem;
+  }
+  html.compact .task-list-row {
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+}
+
+/* BDR-169-20 §1: تضمین ناحیهٔ لمس ۴۴px برای سرستون‌های فشردهٔ برد در موبایل */
+@media (max-width: 767px) {
+  .kanban-card-action {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* BDR-169-19 §1: لینک پرش به محتوای اصلی — فقط با فوکوس دیده می‌شود؛
+   ابعاد هدف همیشه ≥ ۴۴px می‌ماند تا قاعدهٔ اندازهٔ هدف نقض نشود. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 100;
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  padding: 0.625rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--primary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px -8px rgba(48, 20, 56, 0.25);
+  text-decoration: none;
+  clip-path: inset(50%);
+}
+
+.skip-link:focus-visible {
+  clip-path: none;
+}

@@ -1,0 +1,11 @@
+{
+  "role": "suspended",
+  "title": "حساب تعلیق‌شده",
+  "email": "amir@bidar.local",
+  "loginOk": false,
+  "homePath": null,
+  "screenshots": [],
+  "findings": [
+    "ورود حساب تعلیق‌شده درست رد شد و روی صفحهٔ ورود ماند."
+  ]
+}

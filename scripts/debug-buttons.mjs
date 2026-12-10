@@ -1,0 +1,16 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const page = await (await browser.newContext({ viewport: { width: 1440, height: 1000 } })).newPage();
+await page.goto('http://127.0.0.1:3100/login', { waitUntil: 'networkidle' });
+await page.fill('#email', 'client@example.com');
+await page.fill('#password', process.env.QA_CLIENT_PASSWORD ?? "");
+await page.click('button[type="submit"]');
+await page.waitForTimeout(2000);
+await page.goto('http://127.0.0.1:3100/tasks', { waitUntil: 'networkidle' });
+await page.waitForTimeout(1500);
+console.log('buttons', await page.locator('button').count());
+const infos = await page.locator('button').evaluateAll(btns => btns.slice(0,40).map(b => ({cls:b.className.slice(0,80), txt:(b.textContent||'').trim().slice(0,50)})));
+console.log(JSON.stringify(infos, null, 1));
+console.log('status select', await page.locator('[aria-label="فیلتر وضعیت"]').count());
+console.log('assignee select', await page.locator('[aria-label="فیلتر مسئول انجام"]').count());
+await browser.close();

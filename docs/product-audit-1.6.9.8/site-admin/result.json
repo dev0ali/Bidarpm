@@ -1,0 +1,62 @@
+{
+  "role": "site-admin",
+  "title": "مدیر سامانه",
+  "email": "dev@example.com",
+  "loginOk": true,
+  "homePath": "/dashboard",
+  "screenshots": [
+    {
+      "path": "/dashboard",
+      "file": "site-admin-dashboard.png",
+      "finalUrl": "/dashboard"
+    },
+    {
+      "path": "/projects",
+      "file": "site-admin-projects.png",
+      "finalUrl": "/projects"
+    },
+    {
+      "path": "/tasks",
+      "file": "site-admin-tasks.png",
+      "finalUrl": "/tasks"
+    },
+    {
+      "path": "/requests",
+      "file": "site-admin-requests.png",
+      "finalUrl": "/requests"
+    },
+    {
+      "path": "/calendar",
+      "file": "site-admin-calendar.png",
+      "finalUrl": "/calendar"
+    },
+    {
+      "path": "/people",
+      "file": "site-admin-people.png",
+      "finalUrl": "/people"
+    },
+    {
+      "path": "/settings",
+      "file": "site-admin-settings.png",
+      "finalUrl": "/settings"
+    },
+    {
+      "path": "/admin",
+      "file": "site-admin-admin.png",
+      "finalUrl": "/admin"
+    },
+    {
+      "path": "/admin/users",
+      "file": "site-admin-admin-users.png",
+      "finalUrl": "/admin/users"
+    },
+    {
+      "path": "/admin/projects",
+      "file": "site-admin-admin-projects.png",
+      "finalUrl": "/admin/projects"
+    }
+  ],
+  "findings": [
+    "خانهٔ نقش درست است: /dashboard"
+  ]
+}

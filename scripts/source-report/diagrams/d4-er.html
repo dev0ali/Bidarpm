@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<style>
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-arabic-400-normal.woff2') format('woff2'); font-weight:400; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-arabic-500-normal.woff2') format('woff2'); font-weight:500; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-arabic-700-normal.woff2') format('woff2'); font-weight:700; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-latin-400-normal.woff2') format('woff2'); font-weight:400; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-latin-500-normal.woff2') format('woff2'); font-weight:500; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-latin-700-normal.woff2') format('woff2'); font-weight:700; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Vazirmatn','DejaVu Sans',sans-serif; background:#fff; }
+  .mono { font-family:'DejaVu Sans Mono',monospace; direction:ltr; }
+  #poster { width:1500px; background:#FDFCFF; padding:46px 52px 44px; }
+  .title { font-size:34px; font-weight:700; color:#2E053D; }
+  .subtitle { font-size:17px; color:#5B6472; margin-top:8px; margin-bottom:30px; }
+  /* spine */
+  .spine { display:flex; align-items:stretch; gap:0; margin-bottom:30px; }
+  .ent { flex:1; border:2px solid #8B5CF6; border-radius:16px; background:#fff; padding:14px 18px 12px; text-align:center; }
+  .ent .en { font-family:'DejaVu Sans Mono',monospace; font-size:20px; font-weight:700; color:#4C1D95; direction:ltr; }
+  .ent .fa { font-size:15px; color:#5B6472; margin-top:4px; }
+  .ent .fld { font-size:13px; color:#92600B; background:#FFF7ED; border:1px solid #E5B567; border-radius:99px; display:inline-block; padding:1px 11px; margin-top:8px; }
+  .ent.user { border-color:#94A3B8; } .ent.user .en { color:#334155; } .ent.user .fld { background:#F8FAFC; border-color:#CBD5E1; color:#475569; }
+  .ent.task { border-color:#0E7490; } .ent.task .en { color:#155E75; } .ent.task .fld { background:#EFF6FF; border-color:#A5D8E8; color:#0E7490; }
+  .link { width:126px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; flex-shrink:0; }
+  .link .lab { font-size:12.5px; color:#6D28D9; background:#F5F3FF; border:1px solid #D8CBF2; border-radius:99px; padding:1px 9px; white-space:nowrap; max-width:126px; overflow:hidden; text-overflow:ellipsis; }
+  .link .ar { position:relative; width:100%; height:2.5px; background:#A78BFA; }
+  .link .ar::after { content:''; position:absolute; left:-2px; top:-6.5px; border:7.5px solid transparent; border-right:10px solid #7C3AED; }
+  .link .one, .link .many { font-size:13px; color:#9275C4; font-weight:700; }
+  .link .one { align-self:flex-start; margin-right:10px; }
+  .link .many { align-self:flex-end; margin-left:10px; }
+  /* domain cards */
+  .grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px; }
+  .card { border:2px solid #E4DCEF; border-radius:18px; background:#fff; overflow:hidden; display:flex; flex-direction:column; }
+  .card.wide { grid-column:span 2; }
+  .chead { padding:12px 18px 10px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+  .chead .t { font-size:18.5px; font-weight:700; }
+  .chead .hook { margin-right:auto; font-size:13px; padding:3px 12px; border-radius:99px; background:#F5F3FF; color:#6D28D9; border:1px solid #D8CBF2; white-space:nowrap; }
+  .rows { padding:4px 18px 14px; }
+  .trow { display:flex; align-items:baseline; gap:10px; padding:5.5px 0; border-top:1px dashed #F0EBF9; font-size:14.5px; }
+  .trow:first-child { border-top:none; }
+  .trow .en { font-family:'DejaVu Sans Mono',monospace; direction:ltr; font-weight:700; font-size:14.5px; white-space:nowrap; }
+  .trow .fa { color:#5B6472; font-size:13.5px; line-height:1.55; }
+  .c1 .chead { background:#F0FDFA; } .c1 .t { color:#134E4A; } .c1 .trow .en { color:#0F766E; }
+  .c2 .chead { background:#FFF7ED; } .c2 .t { color:#78350F; } .c2 .trow .en { color:#B45309; }
+  .c3 .chead { background:#F5F3FF; } .c3 .t { color:#4C1D95; } .c3 .trow .en { color:#6D28D9; }
+  .c4 .chead { background:#EFF6FF; } .c4 .t { color:#155E75; } .c4 .trow .en { color:#0E7490; }
+  .c5 .chead { background:#F8FAFC; } .c5 .t { color:#334155; } .c5 .trow .en { color:#475569; }
+  .summary { margin-top:26px; border:1.5px dashed #C9BCE8; border-radius:14px; padding:13px 20px; font-size:15px; color:#4C5566; line-height:1.95; background:#FBFAFE; }
+  .summary b { color:#4C1D95; }
+  .summary .big { font-size:16.5px; }
+</style>
+</head>
+<body>
+<div id="poster">
+  <div class="title">نقشهٔ پایگاه داده — ۴۱ جدول در یک نگاه</div>
+  <div class="subtitle">ستون فقرات بالا چهار جدول اصلی است؛ بقیهٔ جدول‌ها به یکی از این‌ها وصل‌اند و در پنج خانوادهٔ رنگی دسته‌بندی شده‌اند</div>
+
+  <div class="spine">
+    <div class="ent user"><div class="en">User</div><div class="fa">کاربر — همهٔ افراد سامانه</div><div class="fld">۵۲ فیلد</div></div>
+    <div class="link"><span class="one">۱</span><div class="ar"></div><span class="many">N</span><span class="lab">عضویت با نقش</span></div>
+    <div class="ent"><div class="en">ProjectMember</div><div class="fa">پل عضویت کاربر در پروژه</div><div class="fld">۱۳ فیلد</div></div>
+    <div class="link"><span class="one">۱</span><div class="ar"></div><span class="many">N</span></div>
+    <div class="ent"><div class="en">Project</div><div class="fa">پروژه — خانهٔ همهٔ داده‌های کاری</div><div class="fld">۴۹ فیلد</div></div>
+    <div class="link"><span class="one">۱</span><div class="ar"></div><span class="many">N</span></div>
+    <div class="ent task"><div class="en">Task</div><div class="fa">وظیفه — قلب اجرایی سامانه</div><div class="fld">۵۲ فیلد</div></div>
+  </div>
+
+  <div class="grid">
+    <div class="card c1">
+      <div class="chead"><span class="t">جزئیات هر وظیفه</span><span class="hook">متصل به Task</span></div>
+      <div class="rows">
+        <div class="trow"><span class="en">ChecklistItem</span><span class="fa">قلم‌های چک‌لیست + رویداد تیک‌خوردن</span></div>
+        <div class="trow"><span class="en">TaskReview</span><span class="fa">رکورد بازبینی ناظر: تأیید یا اصلاح</span></div>
+        <div class="trow"><span class="en">TaskRevision</span><span class="fa">مقادیر قبل/بعد هنگام اصلاح</span></div>
+        <div class="trow"><span class="en">TaskLink</span><span class="fa">ارتباط وظایف: مسدود می‌کند / مرتبط است</span></div>
+        <div class="trow"><span class="en">TaskMention</span><span class="fa">منشن @ افراد در وظیفه</span></div>
+        <div class="trow"><span class="en">FileAttachment</span><span class="fa">پیوست امن فایل (وظیفه/پیام/سند)</span></div>
+      </div>
+    </div>
+    <div class="card c2">
+      <div class="chead"><span class="t">تیم‌ها و دسترسی</span><span class="hook">متصل به Project و User</span></div>
+      <div class="rows">
+        <div class="trow"><span class="en">ProjectTeam</span><span class="fa">تیمِ مالک پروژه (تیم‌های داخلی پروژه)</span></div>
+        <div class="trow"><span class="en">TeamVisibilityGrant</span><span class="fa">مجوز دید بین‌تیمی — پیش‌فرض بسته</span></div>
+        <div class="trow"><span class="en">Team · TeamMember</span><span class="fa">تیم سازمانی برای گروه‌بندی افراد</span></div>
+        <div class="trow"><span class="en">ProjectInvitation</span><span class="fa">دعوت ذی‌نفع با توکن یک‌بارمصرف</span></div>
+      </div>
+    </div>
+    <div class="card c3">
+      <div class="chead"><span class="t">ارتباطات و گفت‌وگو</span><span class="hook">متصل به Project و User</span></div>
+      <div class="rows">
+        <div class="trow"><span class="en">Conversation</span><span class="fa">گفت‌وگوی رسمی با نوبت پاسخ</span></div>
+        <div class="trow"><span class="en">Message · MessageMention</span><span class="fa">پیام گفت‌وگو + منشن داخل پیام</span></div>
+        <div class="trow"><span class="en">ChatRoom · ChatParticipant</span><span class="fa">اتاق پیام خصوصی دونفره</span></div>
+        <div class="trow"><span class="en">ChatMessage</span><span class="fa">متن پیام خصوصی + وضعیت حذف نرم</span></div>
+        <div class="trow"><span class="en">Idea</span><span class="fa">پیشنهاد ذی‌نفع و گردش وضعیتش</span></div>
+      </div>
+    </div>
+    <div class="card c4">
+      <div class="chead"><span class="t">محتوا، نقشهٔ راه و گزارش</span><span class="hook">متصل به Project</span></div>
+      <div class="rows">
+        <div class="trow"><span class="en">Document · DocumentVersion</span><span class="fa">سند پروژه و نسخه‌های آن</span></div>
+        <div class="trow"><span class="en">Milestone · ProjectEvent</span><span class="fa">نقطهٔ عطف و رویداد تقویم</span></div>
+        <div class="trow"><span class="en">Release</span><span class="fa">نسخهٔ منتشرشده و تغییراتش</span></div>
+        <div class="trow"><span class="en">DailyLog · ProjectUpdate</span><span class="fa">گزارش روزانه و گزارش هفتگی</span></div>
+        <div class="trow"><span class="en">GitIntegration · GitCommit</span><span class="fa">اتصال مخزن گیت و کامیت‌ها</span></div>
+      </div>
+    </div>
+    <div class="card c5 wide">
+      <div class="chead"><span class="t">سیستم، امنیت و حسابرسی</span><span class="hook">متصل به User یا مستقل</span></div>
+      <div class="rows" style="display:grid; grid-template-columns:1fr 1fr; column-gap:26px;">
+        <div class="trow"><span class="en">Notification</span><span class="fa">اعلان درون‌برنامه‌ای با وضعیت خوانده‌شده</span></div>
+        <div class="trow"><span class="en">ActivityLog</span><span class="fa">تاریخچهٔ هر تغییر مهم با تیم لحظهٔ رویداد</span></div>
+        <div class="trow"><span class="en">AutomationRule</span><span class="fa">هفت قاعدهٔ خودکار هر پروژه</span></div>
+        <div class="trow"><span class="en">SavedView</span><span class="fa">نماهای ذخیره‌شدهٔ قدیمی فیلترها</span></div>
+        <div class="trow"><span class="en">AppSetting</span><span class="fa">تنظیمات عمومی سامانه</span></div>
+        <div class="trow"><span class="en">PasswordReset · PasswordResetRequest</span><span class="fa">توکن بازیابی رمز و درخواست‌ها</span></div>
+        <div class="trow"><span class="en">SecurityEvent</span><span class="fa">رویدادهای امنیتی (ورود، تلاش ناموفق)</span></div>
+        <div class="trow"><span class="en">AdminAuditEvent</span><span class="fa">کارنامهٔ اقدامات مدیر سامانه</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary">
+    <span class="big"><b>جمع‌بندی:</b></span> کل دادهٔ سامانه <b>۴۱ جدول با ۶۲۷ فیلد</b> است که با <b>۱۵ مهاجرت (migration)</b> ساخته شده‌اند. عدد روی خط‌های اتصال یعنی نوع رابطه: «۱ به N» مثل «یک پروژه، چند وظیفه». جدول‌های پل مثل <span class="mono">ProjectMember</span> رابطهٔ چند‌به‌چند می‌سازند: یک کاربر در چند پروژه عضو است و هر پروژه چند عضو دارد. فهرست کامل فیلدهای هر جدول در فصل پایگاه دادهٔ همین سند آمده است.
+  </div>
+</div>
+</body>
+</html>

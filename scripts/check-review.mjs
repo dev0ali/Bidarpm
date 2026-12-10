@@ -1,0 +1,18 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const page = await (await browser.newContext({ viewport: { width: 1440, height: 1000 } })).newPage();
+await page.goto('http://127.0.0.1:3100/login', { waitUntil: 'networkidle' });
+await page.fill('#email', 'client@example.com');
+await page.fill('#password', process.env.QA_CLIENT_PASSWORD ?? "");
+await page.click('button[type="submit"]');
+await page.waitForTimeout(2000);
+await page.goto('http://127.0.0.1:3100/tasks', { waitUntil: 'networkidle' });
+await page.waitForTimeout(1200);
+const t = page.getByText('تعریف معیارهای پذیرش سبد خرید').first();
+console.log('found', await t.count());
+await t.click();
+await page.waitForTimeout(2500);
+const text = await page.textContent('body');
+for (const n of ['دور ۱ باز است','تأیید','رد','درخواست توضیح','بازبینی و تأیید ناظر']) console.log(n, text.includes(n));
+await page.screenshot({ path: '/tmp/review-dialog.png' });
+await browser.close();

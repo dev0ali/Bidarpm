@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<style>
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-arabic-400-normal.woff2') format('woff2'); font-weight:400; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-arabic-500-normal.woff2') format('woff2'); font-weight:500; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-arabic-700-normal.woff2') format('woff2'); font-weight:700; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-latin-400-normal.woff2') format('woff2'); font-weight:400; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-latin-500-normal.woff2') format('woff2'); font-weight:500; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-latin-700-normal.woff2') format('woff2'); font-weight:700; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Vazirmatn','DejaVu Sans',sans-serif; background:#fff; }
+  .mono { font-family:'DejaVu Sans Mono',monospace; direction:ltr; }
+  #poster { width:1500px; background:#FDFCFF; padding:46px 52px 44px; }
+  .title { font-size:34px; font-weight:700; color:#2E053D; }
+  .subtitle { font-size:17px; color:#5B6472; margin-top:8px; margin-bottom:32px; }
+  .phase { border:2px solid #D8CBF2; border-radius:18px; background:#fff; overflow:hidden; }
+  .phead { display:flex; align-items:center; gap:14px; padding:13px 22px; }
+  .pnum { font-size:19px; font-weight:700; color:#fff; background:#6D28D9; width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .ptitle { font-size:20px; font-weight:700; }
+  .ploc { margin-right:auto; font-size:14px; padding:4px 14px; border-radius:99px; background:#F5F3FF; color:#6D28D9; border:1px solid #D8CBF2; white-space:nowrap; }
+  .steps { padding:6px 22px 18px; }
+  .step { display:flex; gap:14px; padding:8px 0; align-items:flex-start; }
+  .step + .step { border-top:1px dashed #EDE9FE; }
+  .sn { width:30px; height:30px; border-radius:99px; background:#F5F3FF; border:1.5px solid #A78BFA; color:#5B21B6; font-size:15px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+  .stx { font-size:16px; line-height:1.8; color:#243447; }
+  .stx .code { font-family:'DejaVu Sans Mono',monospace; direction:ltr; display:inline-block; background:#F5F3FF; border:1px solid #E4DCEF; border-radius:7px; padding:0 8px; font-size:14px; color:#5B21B6; }
+  .stx b { color:#2E053D; }
+  .flow { height:46px; display:flex; align-items:center; justify-content:center; position:relative; }
+  .flow .stem { position:absolute; top:0; bottom:0; right:50%; width:3px; background:#A78BFA; }
+  .flow .tip { position:absolute; bottom:1px; right:50%; transform:translateX(50%); width:0; height:0; border:9px solid transparent; border-top:12px solid #7C3AED; }
+  .flow .note { position:absolute; right:calc(50% + 26px); top:50%; transform:translateY(-50%); font-size:14.5px; color:#7C6A93; white-space:nowrap; background:#FDFCFF; padding:2px 6px; }
+  .p1 .phead { background:#F8FAFC; } .p1 .ptitle { color:#1E293B; }
+  .p2 .phead { background:#FFF7ED; } .p2 .ptitle { color:#78350F; } .p2 .pnum { background:#B45309; } .p2 .ploc { background:#FFF7ED; color:#92600B; border-color:#E5B567; }
+  .p3 .phead { background:#EFF6FF; } .p3 .ptitle { color:#155E75; } .p3 .pnum { background:#0E7490; } .p3 .ploc { background:#EFF6FF; color:#0E7490; border-color:#A5D8E8; }
+  .p4 .phead { background:#F0FDF4; } .p4 .ptitle { color:#14532D; } .p4 .pnum { background:#15803D; } .p4 .ploc { background:#F0FDF4; color:#166534; border-color:#BBE5C3; }
+  .warn { margin-top:24px; display:flex; gap:14px; }
+  .legend { flex:1; border:1.5px dashed #C9BCE8; border-radius:14px; padding:12px 18px; font-size:15px; color:#4C5566; line-height:1.9; background:#FBFAFE; }
+  .legend b { color:#4C1D95; }
+</style>
+</head>
+<body>
+<div id="poster">
+  <div class="title">سفر یک درخواست — ثبت وظیفهٔ جدید از لحظهٔ کلیک تا نمایش روی برد</div>
+  <div class="subtitle">نمونهٔ واقعی از کد بیدار: مسیر کامل داده در چهار مرحله</div>
+
+  <div class="phase p1">
+    <div class="phead"><div class="pnum">۱</div><div class="ptitle">در مرورگر — پر کردن فرم</div><div class="ploc">مرورگر کاربر</div></div>
+    <div class="steps">
+      <div class="step"><div class="sn">۱</div><div class="stx">کاربر روی «وظیفهٔ جدید» کلیک می‌کند؛ کامپوننت <span class="code">new-task-dialog.tsx</span> دیالوگ فرم را باز می‌کند.</div></div>
+      <div class="step"><div class="sn">۲</div><div class="stx">React مقادیر تایپ‌شده (عنوان، توضیح، موعد) را در حافظهٔ فرم نگه می‌دارد و خطاهای اولیه را همان‌جا نشان می‌دهد.</div></div>
+      <div class="step"><div class="sn">۳</div><div class="stx">با زدن دکمهٔ «ثبت»، فرم تابع <span class="code">createTask()</span> را صدا می‌زند — یک <b>Server Action</b>؛ یعنی تابعی که در مرورگر صدا زده می‌شود اما روی سرور اجرا می‌گردد و نیازی به ساختن آدرس API جداگانه نیست.</div></div>
+    </div>
+  </div>
+  <div class="flow"><div class="stem"></div><div class="tip"></div><div class="note">درخواست همراه با کوکی ورود به سرور می‌رود</div></div>
+
+  <div class="phase p2">
+    <div class="phead"><div class="pnum">۲</div><div class="ptitle">در سرور — سه بازرسی پشت‌سرهم</div><div class="ploc">src/lib/actions/tasks.ts</div></div>
+    <div class="steps">
+      <div class="step"><div class="sn">۴</div><div class="stx"><b>شناسایی کاربر:</b> <span class="code">requireUser()</span> کوکی نشست را باز می‌کند و از JWT شخص «مهدی با ایمیل dev@example.com» استخراج می‌شود؛ بدون ورود، کار تمام می‌شود.</div></div>
+      <div class="step"><div class="sn">۵</div><div class="stx"><b>کنترل دسترسی:</b> <span class="code">requireProjectOwner()</span> عضویت فعال و نقش کاربر را در این پروژه چک می‌کند (access.ts)؛ «مجری» اجازهٔ ثبت وظیفه دارد، «در انتظار تعیین نقش» ندارد.</div></div>
+      <div class="step"><div class="sn">۶</div><div class="stx"><b>محدودهٔ تیمی:</b> <span class="code">resolveTeamScope()</span> تعیین می‌کند وظیفهٔ جدید به کدام تیم تعلق بگیرد — کاربر عادی فقط در تیم خودش می‌نویسد.</div></div>
+    </div>
+  </div>
+  <div class="flow"><div class="stem"></div><div class="tip"></div><div class="note">همه‌چیز مجاز است؛ برو سراغ داده</div></div>
+
+  <div class="phase p3">
+    <div class="phead"><div class="pnum">۳</div><div class="ptitle">در پایگاه داده — اعتبارسنجی و نوشتن</div><div class="ploc">Prisma → SQLite</div></div>
+    <div class="steps">
+      <div class="step"><div class="sn">۷</div><div class="stx">ورودی‌ها تمیز و سنجیده می‌شوند: طول عنوان، درست بودن تاریخ موعد و مقادیر مجاز وضعیت.</div></div>
+      <div class="step"><div class="sn">۸</div><div class="stx"><span class="code">db.task.create()</span> از طریق Prisma اجرا می‌شود و رکورد جدید در جدول <span class="code">Task</span> پایگاه SQLite نوشته می‌شود.</div></div>
+      <div class="step"><div class="sn">۹</div><div class="stx">در همان لحظه ردپای کار ثبت می‌شود: یک رویداد در جدول <span class="code">ActivityLog</span> و در صورت نیاز اعلان برای اعضای تیم در <span class="code">Notification</span>.</div></div>
+    </div>
+  </div>
+  <div class="flow"><div class="stem"></div><div class="tip"></div><div class="note">نوشتن انجام شد؛ نتیجه برگردد</div></div>
+
+  <div class="phase p4">
+    <div class="phead"><div class="pnum">۴</div><div class="ptitle">بازگشت — نمایش نتیجه</div><div class="ploc">سرور → مرورگر</div></div>
+    <div class="steps">
+      <div class="step"><div class="sn">۱۰</div><div class="stx"><span class="code">revalidatePath()</span> به Next.js می‌گوید صفحهٔ پروژه دیگر تازه نیست و دفعهٔ بعد از نو ساخته شود.</div></div>
+      <div class="step"><div class="sn">۱۱</div><div class="stx">مرورگر بدون بارگذاری کامل صفحه، رابط به‌روز را نشان می‌دهد؛ کارت وظیفهٔ جدید با نشان «انجام‌نشده» روی برد کانبان ظاهر می‌شود.</div></div>
+    </div>
+  </div>
+
+  <div class="warn">
+    <div class="legend"><b>چرا این مسیر مهم است؟</b> قاعدهٔ طلایی بیدار همین‌جاست: صفحه‌ها فقط «نمایش» می‌دهند، نوشتن فقط در اکشن‌ها انجام می‌شود و هر اکشن پیش از نوشتن، هویت و مجوز کاربر را بررسی می‌کند. به همین دلیل مخفی‌کردن یک دکمه در رابط کاربری هیچ‌وقت دسترسی واقعی ایجاد نمی‌کند.</div>
+  </div>
+</div>
+</body>
+</html>

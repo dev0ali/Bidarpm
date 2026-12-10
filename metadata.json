@@ -1,0 +1,6 @@
+{
+  "name": "سامانه مدیریت پروژه بیدار",
+  "description": "سامانهٔ ساده و شفاف برای مدیریت، مستندسازی، پیگیری پیشرفت و همکاری توسعه‌دهنده و کارفرما در پروژه‌های نرم‌افزاری.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

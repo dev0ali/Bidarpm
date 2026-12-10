@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<style>
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-arabic-400-normal.woff2') format('woff2'); font-weight:400; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-arabic-500-normal.woff2') format('woff2'); font-weight:500; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-arabic-700-normal.woff2') format('woff2'); font-weight:700; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-latin-400-normal.woff2') format('woff2'); font-weight:400; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-latin-500-normal.woff2') format('woff2'); font-weight:500; }
+  @font-face { font-family:'Vazirmatn'; src:url('/home/z/my-project/node_modules/@fontsource/vazirmatn/files/vazirmatn-latin-700-normal.woff2') format('woff2'); font-weight:700; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Vazirmatn','DejaVu Sans',sans-serif; background:#fff; }
+  .mono { font-family:'DejaVu Sans Mono',monospace; direction:ltr; }
+  #poster { width:1500px; background:#FDFCFF; padding:46px 52px 44px; }
+  .title { font-size:34px; font-weight:700; color:#2E053D; }
+  .subtitle { font-size:17px; color:#5B6472; margin-top:8px; margin-bottom:30px; }
+  .cols { display:grid; grid-template-columns:1fr 1fr; gap:26px; }
+  .panel { border:2px solid #E4DCEF; border-radius:18px; background:#fff; padding:22px 26px; }
+  .panel h3 { font-size:19px; color:#4C1D95; margin-bottom:16px; padding-bottom:10px; border-bottom:2px solid #F0EBF9; }
+  .tree { font-size:15.5px; }
+  .row { display:flex; align-items:flex-start; gap:9px; padding:3.5px 0; line-height:1.65; }
+  .row .nm { font-family:'DejaVu Sans Mono',monospace; direction:ltr; font-weight:700; white-space:nowrap; }
+  .row .ds { color:#5B6472; font-size:14.5px; margin-top:1.5px; }
+  .d0 .row { padding-right:0; }
+  .d1 { padding-right:24px; border-right:1.5px solid #E4DCEF; margin-right:8px; }
+  .d2 { padding-right:24px; border-right:1.5px solid #EAE4F4; margin-right:0; }
+  .d3 { padding-right:24px; border-right:1.5px solid #F0EBF9; margin-right:0; }
+  .fold .nm { color:#6D28D9; }
+  .file .nm { color:#334155; font-weight:400; font-size:14.5px; }
+  .mark { width:11px; height:11px; border-radius:3.5px; margin-top:6px; flex-shrink:0; }
+  .folder .mark { background:#C4B5FD; border:1.5px solid #8B5CF6; }
+  .file .mark { background:#E2E8F0; border:1.5px solid #94A3B8; }
+  .db .mark { background:#FDE68A; border:1.5px solid #D97706; }
+  .db .nm { color:#92600B; }
+  .root { display:flex; align-items:center; gap:10px; background:#2E053D; color:#fff; border-radius:12px; padding:10px 18px; margin-bottom:14px; }
+  .root .nm { font-family:'DejaVu Sans Mono',monospace; font-size:17px; font-weight:700; }
+  .root .tag { font-size:14px; color:#E9D8F5; }
+  .root .mark { background:#C99A2E; border-color:#C99A2E; margin-top:0; }
+  .count { display:inline-block; font-family:'DejaVu Sans Mono',monospace; direction:ltr; font-size:12.5px; color:#6D28D9; background:#F5F3FF; border:1px solid #D8CBF2; border-radius:99px; padding:0 8px; margin-top:1px; }
+  .hint { margin-top:22px; display:flex; gap:14px; }
+  .legend { flex:1; border:1.5px dashed #C9BCE8; border-radius:14px; padding:12px 18px; font-size:14.5px; color:#4C5566; line-height:1.9; background:#FBFAFE; }
+  .legend b { color:#4C1D95; }
+</style>
+</head>
+<body>
+<div id="poster">
+  <div class="title">نقشهٔ پرونده‌های پروژه — هر پوشه کجاست و چه‌کاری انجام می‌دهد</div>
+  <div class="subtitle">مجموع کد برنامه در پوشهٔ src است؛ بقیهٔ پرونده‌ها پیکربندی، داده و ابزار کمکی‌اند</div>
+  <div class="cols">
+
+    <div class="panel">
+      <h3>ریشهٔ پروژه (بیرون از src)</h3>
+      <div class="tree">
+        <div class="root"><span class="mark"></span><span class="nm">beidar/</span><span class="tag">پوشهٔ اصلی پروژه — نسخهٔ ۱.۶.۷</span></div>
+        <div class="d1">
+          <div class="row folder"><span class="mark"></span><span class="nm">src/</span><span class="ds">کل کد برنامه — ستون چپ را ببینید</span></div>
+          <div class="row folder"><span class="mark"></span><span class="nm">prisma/</span><span class="ds">تعریف ساختار پایگاه داده</span></div>
+          <div class="d2">
+            <div class="row file"><span class="mark"></span><span class="nm">schema.prisma</span><span class="ds">نقشهٔ ۴۱ جدول — قلب دیتابیس</span></div>
+            <div class="row file"><span class="mark"></span><span class="nm">migrations/</span><span class="ds">۱۵ پوشهٔ تاریخ تغییرات ساختار</span></div>
+          </div>
+          <div class="row folder"><span class="mark"></span><span class="nm">db/</span><span class="ds">محل فایل پایگاه داده</span></div>
+          <div class="d2">
+            <div class="row db"><span class="mark"></span><span class="nm">custom.db</span><span class="ds">پایگاه دادهٔ SQLite — کل داده‌ها در یک فایل</span></div>
+          </div>
+          <div class="row folder"><span class="mark"></span><span class="nm">scripts/</span><span class="ds">۵۶ ابزار خط فرمان: اجرا، seed، پشتیبان</span></div>
+          <div class="row folder"><span class="mark"></span><span class="nm">public/</span><span class="ds">فایل‌های عمومی و لوگو</span></div>
+          <div class="row file"><span class="mark"></span><span class="nm">package.json</span><span class="ds">شناسنامهٔ پروژه: نام، نسخه، فهرست کتابخانه‌ها و دستورهای اجرا</span></div>
+          <div class="row file"><span class="mark"></span><span class="nm">next.config.ts</span><span class="ds">تنظیمات Next.js: امنیت، CSP، خروجی standalone</span></div>
+          <div class="row file"><span class="mark"></span><span class="nm">tailwind.config.ts</span><span class="ds">تنظیمات استایل و رنگ‌ها</span></div>
+          <div class="row file"><span class="mark"></span><span class="nm">tsconfig.json</span><span class="ds">قواعد تایپ‌اسکریپت و مسیر میان‌بر @/</span></div>
+          <div class="row file"><span class="mark"></span><span class="nm">components.json</span><span class="ds">تنظیمات افزودن قطعات shadcn/ui</span></div>
+        </div>
+      </div>
+      <div class="hint"><div class="legend"><b>راهنمای خواندن:</b> مربع بنفش یعنی پوشه، مربع خاکستری یعنی پرونده، مربع طلایی فایل داده است. توضیح فارسی هر پرونده جلوی نامش آمده — نام‌های پرونده همیشه انگلیسی‌اند چون زبان برنامه‌نویسی انگلیسی است.</div></div>
+    </div>
+
+    <div class="panel">
+      <h3>داخل پوشهٔ src — کد برنامه</h3>
+      <div class="tree">
+        <div class="d0">
+          <div class="row file"><span class="mark"></span><span class="nm">proxy.ts</span><span class="ds">دروازهٔ بررسی نشست — پیش از هر صفحه اجرا می‌شود</span></div>
+          <div class="row file"><span class="mark"></span><span class="nm">instrumentation.ts</span><span class="ds">هنگام روشن‌شدن سرور، سلامت دیتابیس را چک می‌کند</span></div>
+        </div>
+        <div class="d1">
+          <div class="row folder"><span class="mark"></span><span class="nm">app/</span><span class="ds">مسیرها — هر پوشه یک آدرس سایت</span><span class="count">33 page + 4 api</span></div>
+          <div class="d2">
+            <div class="row folder"><span class="mark"></span><span class="nm">(auth)/</span><span class="ds">ورود، ثبت‌نام، فراموشی و تغییر رمز</span></div>
+            <div class="row folder"><span class="mark"></span><span class="nm">(app)/</span><span class="ds">داشبورد، پروژه‌ها، وظایف، تقویم، گزارش‌ها، پیام‌رسان، مدیریت</span></div>
+            <div class="row folder"><span class="mark"></span><span class="nm">(client)/</span><span class="ds">پنل سادهٔ کارفرما و ذی‌نفع</span></div>
+            <div class="row folder"><span class="mark"></span><span class="nm">api/</span><span class="ds">نشست، دانلود فایل، وب‌هوک گیت‌هاب، پشتیبان</span></div>
+            <div class="row file"><span class="mark"></span><span class="nm">layout.tsx</span><span class="ds">قالب ریشه: زبان فارسی، جهت RTL و فونت وزیرمتن</span></div>
+          </div>
+          <div class="row folder"><span class="mark"></span><span class="nm">components/</span><span class="ds">قطعات رابط کاربری</span><span class="count">165 کامپوننت</span></div>
+          <div class="d2">
+            <div class="row folder"><span class="mark"></span><span class="nm">ui/</span><span class="ds">۴۸ قطعهٔ پایه — دکمه، دیالوگ، تب، جدول…</span></div>
+            <div class="row folder"><span class="mark"></span><span class="nm">app/</span><span class="ds">۱۱۷ کامپوننت ویژه — فرم‌ها، برد کانبان، ویرایشگر سند…</span></div>
+          </div>
+          <div class="row folder"><span class="mark"></span><span class="nm">lib/</span><span class="ds">منطق برنامه</span><span class="count">31 پرونده</span></div>
+          <div class="d2">
+            <div class="row file"><span class="mark"></span><span class="nm">auth.ts · session.ts</span><span class="ds">ورود و نشست کاربر</span></div>
+            <div class="row file"><span class="mark"></span><span class="nm">access.ts · project-roles.ts</span><span class="ds">نقش‌ها و کنترل دسترسی</span></div>
+            <div class="row file"><span class="mark"></span><span class="nm">team-scope.ts</span><span class="ds">محدودهٔ دید تیمی</span></div>
+            <div class="row file"><span class="mark"></span><span class="nm">format.ts · jalali.ts</span><span class="ds">تاریخ شمسی و نمایش اعداد فارسی</span></div>
+            <div class="row folder"><span class="mark"></span><span class="nm">actions/</span><span class="ds">۳۴ پروندهٔ اقدامات سرور — همهٔ نوشتن‌ها</span></div>
+          </div>
+          <div class="row folder"><span class="mark"></span><span class="nm">hooks/</span><span class="ds">۲ ابزار React: تشخیص موبایل و پیام‌های شناور</span></div>
+          <div class="row folder"><span class="mark"></span><span class="nm">types/</span><span class="ds">تعریف نوع نشست برای تایپ‌اسکریپت</span></div>
+        </div>
+      </div>
+      <div class="hint"><div class="legend"><b>مهم‌ترین قاعده:</b> پوشه‌هایی داخل پرانتز مثل <span class="mono">(auth)</span> «گروه مسیر» نام دارند — آدرس سایت را عوض نمی‌کنند فقط صفحه‌های هم‌خانواده را کنار هم نگه می‌دارند تا یک قالب مشترک (layout) داشته باشند.</div></div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

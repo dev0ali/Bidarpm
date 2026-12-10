@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch();
+const page = await (await browser.newContext()).newPage();
+await page.goto('http://127.0.0.1:3100/login', { waitUntil: 'networkidle' });
+await page.fill('#email', 'reza@bidar.local');
+await page.fill('#password', process.env.QA_DEMO_PASSWORD ?? "");
+await page.click('button[type="submit"]');
+await page.waitForTimeout(2500);
+console.log('url', page.url());
+const text = await page.textContent('body');
+console.log('name', text.includes('رضا نوری'), 'role', text.includes('توسعه‌دهنده'));
+await browser.close();
